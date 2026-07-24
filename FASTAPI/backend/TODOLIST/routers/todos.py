@@ -9,7 +9,6 @@ router = APIRouter(prefix="/todos", tags=["Todos"])
 
 @router.post("/", response_model=TodoResponse)
 def create_todo(todo: TodoCreate, db: Session = Depends(get_db)):
-  # Hardcoded owner_id 1 for simplicity right now
   db_todo = Todo(**todo.dict(), owner_id=1)
   db.add(db_todo)
   db.commit()

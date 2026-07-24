@@ -5,3 +5,4 @@ python-dotenv==1.1.0
 openai==1.78.1
 imagekitio==0.28.1
 python-multipart==0.0.20
+pip install pytest httpx

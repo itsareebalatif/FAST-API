@@ -8,9 +8,8 @@ from ..schemas import UserCreate
 
 router = APIRouter(prefix="/auth", tags=["Authentication"])
 
-
+#function to encript the user password........
 def hash_password(password: str):
-  # Safely encode and truncate to 72 bytes max for bcrypt compatibility
   pwd_bytes = password.encode("utf-8")[:72]
   salt = bcrypt.gensalt()
   return bcrypt.hashpw(pwd_bytes, salt).decode("utf-8")
@@ -37,7 +36,9 @@ def login(
     db: Session = Depends(get_db),
 ):
   user = db.query(User).filter(User.email == form_data.username).first()
+  
   if not user or not verify_password(form_data.password, user.hashed_password):
+    
     raise HTTPException(status_code=400, detail="Incorrect email or password")
 
   return {"message": "Login successful", "email": user.email}

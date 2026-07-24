@@ -4,10 +4,9 @@ from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
-# 1. Initialize the FastAPI app first!
 app = FastAPI(title="Todo FastAPI App")
 
-# 2. Create database tables automatically on startup
+
 Base.metadata.create_all(bind=engine)
 
 '''
@@ -30,12 +29,10 @@ async def global_exception_handler(request: Request, exc: Exception):
   )
 
 
-# 5. Include your Routers (now that 'app' exists)
 app.include_router(auth.router)
 app.include_router(todos.router)
 
 
-# 6. Root endpoint
 @app.get("/")
 def root():
   return {"message": "Welcome to the Todo API! Go to /docs for Swagger UI."}
