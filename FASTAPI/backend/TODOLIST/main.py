@@ -10,15 +10,17 @@ app = FastAPI(title="Todo FastAPI App")
 # 2. Create database tables automatically on startup
 Base.metadata.create_all(bind=engine)
 
-# 3. Middleware & CORS setup
+'''
+# Middleware 
+#we are right now just testing with swagger so no need for it..
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=["*"], #this allow all ->you can put specific 
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
-
+'''
 
 # 4. Custom Error Handler Example
 @app.exception_handler(Exception)
