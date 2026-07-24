@@ -1,4 +1,4 @@
-## 📂 Project Structure
+## 📂 Main Structure
 
 ```text
 FASTAPI/
@@ -14,4 +14,4 @@ FASTAPI/
     ├── .env                  # Environment variables (Ignored in Git)
     ├── requirements.txt      # Project dependencies
     └── todo.db               # SQLite database (Ignored in Git)
-    |__ some practice and .gitignore files 
+    └── some practice & .gitignore files   #you can ignore them
